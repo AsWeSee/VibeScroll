@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: hull1_fighter_config
   m_EditorClassIdentifier: 
   _configId: hull1_fighter
-  _hullPrefab: {fileID: 4208865875276306864, guid: 7996b2ed9f175944eaac5bb679cb6712, type: 3}
-  _shipHull: {fileID: 11400000, guid: f9719b852f89abd4bb516e7537644685, type: 2}
+  _shipHullData: {fileID: 11400000, guid: f9719b852f89abd4bb516e7537644685, type: 2}
   _weapons:
-  - {fileID: 11400000, guid: 3d25b5b82e440714e94a6c97db9b0a46, type: 2}
+  - {fileID: 11400000, guid: f24f2c6be27bb7d48a86e003c270ff88, type: 2}
+  - {fileID: 11400000, guid: dc58aca0b23d77745bd8e9339dc98320, type: 2}
   _shields:
   - {fileID: 11400000, guid: 44cf2171842c1bc4b9ef1a89aa598042, type: 2}
   _generators:

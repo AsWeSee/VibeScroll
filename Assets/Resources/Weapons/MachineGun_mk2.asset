@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658ee8514bddd4742a60992dfbef7f0e, type: 3}
+  m_Name: MachineGun_mk2
+  m_EditorClassIdentifier: 
+  id: gun_mk3
+  damage: 10
+  energyCost: 10
+  cooldown: 0.5
+  model: {fileID: 3861395002152874132, guid: 68f959084da9f884a97ad2a3b49d1a1a, type: 3}
+  firingStrategy: {fileID: 11400000, guid: ed89bfbaa18fa8c4eb4828340e6bdff1, type: 2}
+  projectilePrefab: {fileID: 357788393522489, guid: 16163125ecd631d4a9b3b744e3c93e1a, type: 3}
+  projectileSpeed: 10

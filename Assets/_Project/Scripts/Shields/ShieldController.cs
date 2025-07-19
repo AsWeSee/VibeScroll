@@ -6,6 +6,11 @@ public class ShieldController : MonoBehaviour
     [SerializeField] private ShieldData shieldData;
     private float currentCapacity;
 
+    public void Initialize(ShieldData shieldData)
+    {
+        this.shieldData = shieldData;
+    }
+
     void Start()
     {
         currentCapacity = shieldData.maxCapacity;

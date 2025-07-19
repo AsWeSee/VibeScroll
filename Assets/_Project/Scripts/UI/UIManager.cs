@@ -10,7 +10,7 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        ServiceLocator.Instance.Register(this);
+        ServiceLocator.Instance.RegisterLocal(this);
     }
 
     private void Start()

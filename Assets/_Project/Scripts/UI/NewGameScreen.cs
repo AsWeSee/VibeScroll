@@ -32,7 +32,7 @@ public class NewGameScreen : Screen
         };
         newGameSession.LoadShipConfiguration("starter_ship");
         
-        ServiceLocator.Instance.Register(newGameSession);
+        ServiceLocator.Instance.RegisterGlobal(newGameSession);
         
         uiManager.ShowScreen<MissionSelectScreen>();
 

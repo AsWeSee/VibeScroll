@@ -3,7 +3,7 @@ using System.Collections.Generic;
 public class ShieldSystem : MonoBehaviour
 {
     // Список должен быть упорядочен от внутреннего к внешнему
-    [SerializeField] private List<ShieldController> shields;
+    public List<ShieldController> shields;
 
     void Update()
     {
@@ -35,5 +35,15 @@ public class ShieldSystem : MonoBehaviour
             damageLeft = shield.AbsorbDamage(damageLeft);
         }
         return damageLeft;
+    }
+
+    public void AddModule(ShieldController module)
+    {
+        shields.Add(module);
+    }
+
+    public void ClearModules()
+    {
+        shields.Clear();
     }
 }

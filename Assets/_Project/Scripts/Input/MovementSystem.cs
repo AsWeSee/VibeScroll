@@ -6,15 +6,7 @@ public class MovementSystem : MonoBehaviour
 
     [SerializeField] private float moveSpeed = 5f;
 
-    [Header("Boundary Offsets")]
-    [SerializeField] private float topBoundaryOffset = 0f;
-    [SerializeField] private float bottomBoundaryOffset = 0f;
-    [SerializeField] private float leftBoundaryOffset = 0f;
-    [SerializeField] private float rightBoundaryOffset = 0f;
-
-
     private Camera mainCamera;
-    private Vector2 screenBounds;
     private float objectWidth;
     private float objectHeight;
     public Rigidbody rb;
@@ -24,9 +16,6 @@ public class MovementSystem : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
-        // Получаем границы экрана в мировых координатах
-        screenBounds = mainCamera.ViewportToWorldPoint(new Vector3(1f, 1f, -mainCamera.transform.position.z));
-        Debug.Log("Screen Bounds: " + screenBounds);
 
         // get object width and height from boxCollider
         objectWidth = GetComponent<BoxCollider>().bounds.extents.x;
@@ -36,14 +25,19 @@ public class MovementSystem : MonoBehaviour
     void Update()
     {
 
+        // Получаем границы экрана в мировых координатах
+        Vector3 screenCenter = mainCamera.transform.position;
+        screenCenter.z = 0f;
+
+        Vector3 leftBoundary = screenCenter - new Vector3(mainCamera.orthographicSize * mainCamera.aspect, 0f, 0f);
+        Vector3 rightBoundary = screenCenter + new Vector3(mainCamera.orthographicSize * mainCamera.aspect, 0f, 0f);
+        Vector3 topBoundary = screenCenter + new Vector3(0f, mainCamera.orthographicSize, 0f);
+        Vector3 bottomBoundary = screenCenter - new Vector3(0f, mainCamera.orthographicSize, 0f);
+
         // Ограничиваем движение границами экрана с учетом индивидуальных отступов
         Vector3 newPosition = transform.position;
-        newPosition.x = Mathf.Clamp(newPosition.x,
-            -screenBounds.x + objectWidth + leftBoundaryOffset,
-            screenBounds.x - objectWidth - rightBoundaryOffset);
-        newPosition.z = Mathf.Clamp(newPosition.z,
-            -screenBounds.y + objectHeight + bottomBoundaryOffset,
-            screenBounds.y - objectHeight - topBoundaryOffset);
+        newPosition.x = Mathf.Clamp(newPosition.x, leftBoundary.x + objectWidth, rightBoundary.x - objectWidth);
+        newPosition.y = Mathf.Clamp(newPosition.y, bottomBoundary.y + objectHeight, topBoundary.y - objectHeight);
 
         transform.position = newPosition;
 

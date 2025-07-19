@@ -12,15 +12,10 @@ public class ShipConfiguration : ScriptableObject
     [SerializeField] private string _configId;
     public string ConfigId => _configId;
 
-    // hull prefab
-    [SerializeField] private GameObject _hullPrefab;
-    public GameObject HullPrefab => _hullPrefab;
-
-
     [Header("Hull")]
     // Ссылка на ScriptableObject корпуса корабля
-    [SerializeField] private HullData _shipHull;
-    public HullData ShipHull => _shipHull;
+    [SerializeField] private HullData _shipHullData;
+    public HullData ShipHullData => _shipHullData;
     
     [Header("Weapons")]
     [SerializeField] private List<WeaponData> _weapons;

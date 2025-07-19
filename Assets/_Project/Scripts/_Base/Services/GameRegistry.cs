@@ -10,8 +10,34 @@ public class GameRegistry : IService {
     private Dictionary<string, ShieldData> _shieldData = new Dictionary<string, ShieldData>();
     private Dictionary<string, HullData> _shipData = new Dictionary<string, HullData>();
 
+
+    
+#if UNITY_EDITOR
+    // Статическое поле, которое будет хранить инстанс для редактора
+    private static GameRegistry _editorInstance;
+    public static GameRegistry EditorInstance
+    {
+        get
+        {
+            // Ленивая инициализация для редактора
+            if (_editorInstance == null)
+            {
+                _editorInstance = new GameRegistry();
+            }
+            _editorInstance.Initialize(); // даже если объект был, нужно инициализировать заново, т.к. у ресурсов могли поменяться айди
+            return _editorInstance;
+        }
+    }
+#endif
+
     public void Initialize()
     {
+        _shipConfigurations.Clear();
+        _weaponData.Clear();
+        _generatorData.Clear();
+        _shieldData.Clear();
+        _shipData.Clear();
+
         var configs = Resources.LoadAll<ShipConfiguration>("ShipConfigurations");
         foreach (var config in configs)
         {

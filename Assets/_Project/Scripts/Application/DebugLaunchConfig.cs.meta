@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 2c0c31c641ca4b54c84e2b6aa4156869
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - debugPlayerShipConfig: {instanceID: 0}
+  - levelData: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -21,7 +21,6 @@ public class MissionSelectScreen : Screen
     
     private void OnStartGameClicked()
     {
-        ServiceLocator.Instance.Get<GameSession>().currentLevel = Resources.Load<LevelData>("Levels/Level_0");
-        SceneManager.LoadSceneAsync("GameScene"); 
+        ApplicationLoader.LoadLevel(0);
     }
 }

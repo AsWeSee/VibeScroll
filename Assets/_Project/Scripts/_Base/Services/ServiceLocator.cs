@@ -3,7 +3,8 @@ using UnityEngine;
 
 using System;
 using System.Collections.Generic;
-using UnityEngine;
+using System.Linq;
+using System.Collections;
 
 public class ServiceLocator : MonoBehaviour
 {
@@ -36,18 +37,48 @@ public class ServiceLocator : MonoBehaviour
         }
     }
 
-    private readonly Dictionary<Type, object> services = new Dictionary<Type, object>();
+    private static readonly Dictionary<Type, object> _servicesGlobal = new Dictionary<Type, object>();
+
+    private static readonly Dictionary<Type, object> _servicesLocal = new Dictionary<Type, object>();
+
+    public static void FullReset()
+    {
+        Debug.Log("Reset ServiceLocator");
+        _servicesGlobal.Clear();
+        _servicesLocal.Clear();
+        _applicationIsQuitting = false;
+    }
+
+    public static void ResetLocal()
+    {
+        _servicesLocal.Clear();
+    }
 
 
     // Методы Register, Unregister, Get здесь НЕ статические.
-    public void Register<T>(T service)
+    public void RegisterLocal<T>(T service)
     {
-        services[typeof(T)] = service;
+        _servicesLocal[typeof(T)] = service;
     }
-    public T Get<T>()
+    public T GetLocal<T>()
     {
-        print("Get " + typeof(T) + " " + services.Count);
-        if (services.TryGetValue(typeof(T), out var service))
+        print("Get " + typeof(T) + " " + _servicesLocal.Count);
+        if (_servicesLocal.TryGetValue(typeof(T), out var service))
+        {
+            return (T)service;
+        }
+        return default;
+    }
+
+    public void RegisterGlobal<T>(T service)
+    {
+        _servicesGlobal[typeof(T)] = service;
+    }
+
+    public T GetGlobal<T>()
+    {
+        print("Get " + typeof(T) + " " + _servicesGlobal.Count);
+        if (_servicesGlobal.TryGetValue(typeof(T), out var service))
         {
             return (T)service;
         }
@@ -58,4 +89,15 @@ public class ServiceLocator : MonoBehaviour
     {
         _applicationIsQuitting = true;
     }
+
+    public IEnumerable<T> GetAllGlobalServices<T>()
+    {
+        return _servicesGlobal.Values.OfType<T>();
+    }
+
+    public IEnumerable<T> GetAllLocalServices<T>()
+    {
+        return _servicesLocal.Values.OfType<T>();
+    }
 }
+

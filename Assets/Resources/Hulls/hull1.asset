@@ -16,8 +16,8 @@ MonoBehaviour:
   name: start hull
   description: desc hull
   icon: 
-  prefab: {fileID: 357788393522489, guid: 19cd73271c7f82b41b9b4349cc97dea9, type: 3}
-  weaponSlots: 1
+  prefab: {fileID: 4208865875276306864, guid: 7996b2ed9f175944eaac5bb679cb6712, type: 3}
+  weaponSlots: 2
   generatorSlots: 1
   shieldSlots: 1
   hullPoints: 100

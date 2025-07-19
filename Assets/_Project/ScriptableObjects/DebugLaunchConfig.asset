@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   overrideNormalBoot: 1
   sceneToLoad: GameScene
-  shipId: hull1_fighter
-  weaponIds: []
+  debugPlayerShipConfig: {fileID: 11400000, guid: 60a9b0a7fdbd683498e93fbaca4d75df, type: 2}
   levelData: {fileID: 11400000, guid: e5a94638e520db94d87344a9b1fb14d4, type: 2}
   startingCurrency: 1000

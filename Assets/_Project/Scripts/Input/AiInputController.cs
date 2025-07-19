@@ -9,10 +9,14 @@ public class AiInputController : ScriptableObject
     // private AIStrategyData _strategy;
     // public void Initialize(AIStrategyData strategy) { _strategy = strategy; }
 
+    private void Start()
+    {
+        _weaponSystem.SetFiringState(true);
+    }
+
     private void Update()
     {
         _movementSystem.Move(new Vector2(0, 0));
-        _weaponSystem.Fire();
     }
 
 }

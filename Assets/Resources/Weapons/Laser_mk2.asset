@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc4cbc48a8c48b443a9ee8c3cb72a734, type: 3}
+  m_Name: Laser_mk2
+  m_EditorClassIdentifier: 
+  id: laser_mk2
+  damage: 10
+  energyCost: 10
+  cooldown: 5
+  model: {fileID: 7093922566342245974, guid: 2b6a29aee485ecc4d989482a9441627d, type: 3}
+  firingStrategy: {fileID: 11400000, guid: f34e9fd1f17809d4b8b8146582748044, type: 2}
+  projectilePrefab: {fileID: 357788393522489, guid: d1c56ddef6b2d8544bdd36c70ab16a38, type: 3}
+  projectileSpeed: 10
+  laserRange: 100
+  beamDuration: 4

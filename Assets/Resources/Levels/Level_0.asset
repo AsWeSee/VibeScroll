@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e348b53c2b65ca48aee7ea2de9f144d, type: 3}
   m_Name: Level_0
   m_EditorClassIdentifier: 
-  id: level1id
-  LevelName: level1name
-  description: level1desc
+  id: level_1_id
+  LevelName: level_1_name
+  description: level_1_desc
   LevelShipEntity:
   - team: 0
     shipConfiguration: {fileID: 11400000, guid: 60a9b0a7fdbd683498e93fbaca4d75df, type: 2}

@@ -9,5 +9,5 @@ public class ShieldData : ScriptableObject
     public float maxCapacity = 100f;
     public float regenRate = 1f;
     public float regenDelay = 0f;
-    public GameObject prefab;
+    public GameObject model;
 }
