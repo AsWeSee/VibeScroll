@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd372ed8c4cf07c4f971ad84d2c049e0, type: 3}
-  m_Name: hull1_fighter_config
+  m_Name: hull1_bluefighter_config
   m_EditorClassIdentifier: 
   _configId: hull1_fighter
   _shipHullData: {fileID: 11400000, guid: f9719b852f89abd4bb516e7537644685, type: 2}

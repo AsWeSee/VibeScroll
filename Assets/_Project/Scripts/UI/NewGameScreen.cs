@@ -30,7 +30,7 @@ public class NewGameScreen : Screen
             GameDifficulty = (Difficulty)difficultyDropdown.value,
             currency = 1000
         };
-        newGameSession.LoadShipConfiguration("starter_ship");
+        newGameSession.LoadShipConfiguration("hull1_fighter");
         
         ServiceLocator.Instance.RegisterGlobal(newGameSession);
         

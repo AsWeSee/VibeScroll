@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [CreateAssetMenu(fileName = "AiInputController", menuName = "Game Data/AiInputController")]
 public class AiInputController : ScriptableObject

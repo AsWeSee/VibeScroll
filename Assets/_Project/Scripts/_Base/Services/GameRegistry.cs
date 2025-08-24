@@ -24,7 +24,10 @@ public class GameRegistry : IService {
             {
                 _editorInstance = new GameRegistry();
             }
-            _editorInstance.Initialize(); // даже если объект был, нужно инициализировать заново, т.к. у ресурсов могли поменяться айди
+            // даже если объект был, нужно инициализировать заново, т.к. у ресурсов могли поменяться айди
+            // Но это получается что мы ищем ресурсы при каждом запросе, а не при старте, что затратно
+            _editorInstance.Initialize(); 
+            
             return _editorInstance;
         }
     }

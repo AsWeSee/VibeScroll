@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c0c31c641ca4b54c84e2b6aa4156869, type: 3}
   m_Name: DebugLaunchConfig
   m_EditorClassIdentifier: 
-  overrideNormalBoot: 1
-  sceneToLoad: GameScene
+  overrideNormalBoot: 0
+  levelIndex: 0
   debugPlayerShipConfig: {fileID: 11400000, guid: 60a9b0a7fdbd683498e93fbaca4d75df, type: 2}
   levelData: {fileID: 11400000, guid: e5a94638e520db94d87344a9b1fb14d4, type: 2}
   startingCurrency: 1000

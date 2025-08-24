@@ -4,16 +4,29 @@ using System.Linq;
 
 public static class ApplicationLoader
 {
-    private static bool _servicesInitialized = false;
-    private const string BOOTSTRAP_SCENE_NAME = "BootstrapScene";
-
-
     public static DebugLaunchConfig ActiveConfig { get; private set; }
+    public static bool IsTestRunnerActive { get; set; }
+
+    //Этот метод вызывается в самом начале инициализации юнити, поэтому всё статическое сбрасывается тут чтобы поддерживать reload domain
+    //https://docs.unity3d.com/ScriptReference/RuntimeInitializeOnLoadMethodAttribute.html
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetStatics()
+    {
+        Debug.Log("--- ApplicationLoader: 1) Resetting all static state ---");
+        // Сбрасываем все наши синглтоны и статические данные
+        ServiceLocator.FullReset();
+        // if (GameEvents.Instance != null)
+        // {
+        //     GameEvents.Instance.ClearAllListeners(); // Если есть статические события
+        // }
+        // и т.д.
+    }
 
     // Этот метод будет вызван очень рано, до GameInitializer
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
     private static void FindActiveDebugConfig()
     {
+        Debug.Log("--- ApplicationLoader: 2) FindActiveDebugConfig ---");
         // Выполняем это только в редакторе Unity
 #if UNITY_EDITOR
         // Загружаем все ассеты типа DebugLaunchConfig из проекта
@@ -21,7 +34,7 @@ public static class ApplicationLoader
             .Select(guid => UnityEditor.AssetDatabase.GUIDToAssetPath(guid))
             .Select(path => UnityEditor.AssetDatabase.LoadAssetAtPath<DebugLaunchConfig>(path))
             .ToList();
-            
+
         // Находим первый, у которого стоит галочка isEnabled
         ActiveConfig = allConfigs.FirstOrDefault(config => config.overrideNormalBoot);
 
@@ -32,53 +45,35 @@ public static class ApplicationLoader
 #endif
     }
 
-    //Все статические классы сбрасываются здесь
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    public static void ResetStatics()
-    {
-        Debug.Log("--- Resetting all static state ---");
-        // Сбрасываем все наши синглтоны и статические данные
-        ServiceLocator.FullReset();
-        // if (GameEvents.Instance != null)
-        // {
-        //     GameEvents.Instance.ClearAllListeners(); // Если есть статические события
-        // }
-        // и т.д.
-    }
-
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void InitializePersistentServices()
     {
-        // Если мы входим в Play Mode второй раз (без Reload Domain),
-        // этот флаг предотвратит повторную инициализацию.
-        if (_servicesInitialized)
-        {
-            Debug.Log("ApplicationLoader: Services already initialized, skipping");
-            return;
-        }
-
-        Debug.Log("Initializing and registering persistent services...");
+        Debug.Log("--- ApplicationLoader: 3) Initializing and registering persistent services ---");
 
         // 1. Создаем и регистрируем "чистые" C# сервисы
-        // Здесь мы уже не можем использовать FindObjectOfType, так как сцены еще нет.
+        // Здесь мы ещё не можем использовать FindObjectOfType, так как сцены еще нет.
         // Поэтому ServiceLocator должен уметь создавать себя сам.
         ServiceLocator locator = ServiceLocator.Instance; // Это вызовет ленивую инициализацию синглтона
 
         // 1. Создаем экземпляры сервисов которые не являются MonoBehaviour
+        // Если domain остался прежним то объект уже создан, но его лучше инициализировать заново чтобы обновить ссылки на ресурсы
         // var saveLoadService = new JsonSaveLoadService();
-        GameRegistry gameRegistry = new GameRegistry(); // Наш реестр SO-данных. Он должен загрузить все SO
-        locator.RegisterGlobal(gameRegistry);
-
+        GameRegistry gameRegistry = locator.GetGlobal<GameRegistry>();
+        if (gameRegistry == null)
+        {
+            gameRegistry = new GameRegistry(); // Наш реестр SO-данных. Он должен загрузить все SO
+            locator.RegisterGlobal(gameRegistry);
+        }
         gameRegistry.Initialize();
 
-        // 5. Устанавливаем флаг, что все готово, и добавляем сброс для Play Mode
-        _servicesInitialized = true;
 
-        // 6. Подписываемся на сброс, чтобы _servicesInitialized стал false при выходе
-        // Это более надежно, чем сбрасывать его в StaticStateResetter, 
-        // так как он теперь сам отвечает за свой флаг.
-        Application.quitting += () => _servicesInitialized = false;
+        // Тесты сами определяю какие сцены загружать
+        if (IsTestRunnerActive)
+        {
+            Debug.LogWarning("--- ApplicationLoader: Test Runner is active, skipping ---");
+            return;
+        }
 
         Debug.Log("--- APPLICATION INITIALIZATION COMPLETE ---");
         if (ActiveConfig != null && ActiveConfig.overrideNormalBoot)
@@ -124,23 +119,67 @@ public static class ApplicationLoader
         // }
         // else
         // {
-            gameSession = new GameSession();
+        gameSession = new GameSession();
         // }
         ServiceLocator.Instance.RegisterGlobal(gameSession);
 
-        LoadMainMenu();
+        // LoadMainMenu();
     }
 
     public static void LoadLevel(int levelIndex)
     {
-        ServiceLocator.Instance.GetGlobal<GameSession>().currentLevelIndex = levelIndex;
+        if (IsTestRunnerActive)
+        {
+            var gameSession = ServiceLocator.Instance.GetGlobal<GameSession>();
+            if (gameSession != null)
+            {
+                gameSession.currentLevelIndex = -1;
+            }
+        }
+        else
+        {
+            ServiceLocator.Instance.GetGlobal<GameSession>().currentLevelIndex = levelIndex;
+        }
         ServiceLocator.ResetLocal();
-        SceneManager.LoadScene("GameSceneContext");
+
+        LoadSceneMode loadSceneMode;
+        if (IsTestRunnerActive)
+        {
+            loadSceneMode = LoadSceneMode.Additive;
+        }
+        else
+        {
+            loadSceneMode = LoadSceneMode.Single;
+        }
+
+        SceneManager.LoadScene("GameSceneContext", loadSceneMode);
     }
 
     public static void LoadMainMenu()
     {
-        ServiceLocator.Instance.GetGlobal<GameSession>().currentLevelIndex = -1;
-        SceneManager.LoadScene("MainMenu");
+        if (IsTestRunnerActive)
+        {
+            var gameSession = ServiceLocator.Instance.GetGlobal<GameSession>();
+            if (gameSession != null)
+            {
+                gameSession.currentLevelIndex = -1;
+            }
+        }
+        else
+        {
+            ServiceLocator.Instance.GetGlobal<GameSession>().currentLevelIndex = -1;
+        }
+
+        LoadSceneMode loadSceneMode;
+        if (IsTestRunnerActive)
+        {
+            loadSceneMode = LoadSceneMode.Additive;
+        }
+        else
+        {
+            loadSceneMode = LoadSceneMode.Single;
+        }
+
+        SceneManager.LoadScene("MainMenu", loadSceneMode);
     }
 }
