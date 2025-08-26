@@ -96,13 +96,14 @@ public static class ApplicationLoader
         // Настраиваем состояние сессии на основе дебаг-конфига
         // Может быть, мы хотим симулировать загрузку сохранения?
         var debugGameSession = new GameSession();
-        debugGameSession.currency = ActiveConfig.startingCurrency;
+        // debugGameSession.currency = ActiveConfig.startingCurrency;
         debugGameSession.PlayerName = "Debug Player";
         debugGameSession.currentShipConfiguration = ActiveConfig.debugPlayerShipConfig;
 
         ServiceLocator.Instance.RegisterGlobal(debugGameSession);
 
-        Debug.Log($"Debug Mode: Starting with ship '{ActiveConfig.debugPlayerShipConfig.name}' and {ActiveConfig.startingCurrency} currency.");
+        Debug.Log($"Debug Mode: Starting with ship '{ActiveConfig.debugPlayerShipConfig.name}'");
+        // Debug.Log($"Debug Mode: Starting with ship '{ActiveConfig.debugPlayerShipConfig.name}' and {ActiveConfig.startingCurrency} currency.");
 
         // Загружаем целевую сцену
         LoadLevel(ActiveConfig.levelIndex);
@@ -123,7 +124,7 @@ public static class ApplicationLoader
         // }
         ServiceLocator.Instance.RegisterGlobal(gameSession);
 
-        // LoadMainMenu();
+        LoadMainMenu();
     }
 
     public static void LoadLevel(int levelIndex)

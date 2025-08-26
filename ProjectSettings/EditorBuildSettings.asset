@@ -5,20 +5,20 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: 3e54cfb5ee21c1642bb40b224f8361ba
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/GameSceneContext.unity
     guid: c0fcf9ef3ba42f246b2a37e9afe108fd
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/BootstrapScene.unity
     guid: 5cf4223242a6fd34da2bb82e261c6837
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_0.unity
     guid: 3d577d87084b4164386aa5ef3ddc6530
-  - enabled: 1
-    path: Assets/_Project/Scenes/StressTestStandart/StressTestStandart.unity
+  - enabled: 0
+    path: Assets/StressTestStandart/StressTestStandart.unity
     guid: f6b82c69d046084488c6ed90c7df8035
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

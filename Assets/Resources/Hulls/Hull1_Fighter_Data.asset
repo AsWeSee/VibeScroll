@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7df880f126630cb4b931afb32eb38148, type: 3}
+  m_Name: Hull1_Fighter_Data
+  m_EditorClassIdentifier: 
+  id: hull1
+  name: start hull
+  description: desc hull
+  icon: 
+  prefab: {fileID: 4208865875276306864, guid: 7996b2ed9f175944eaac5bb679cb6712, type: 3}
+  weaponSlots: 2
+  generatorSlots: 1
+  shieldSlots: 1
+  hullPoints: 100
+  maxSpeed: 10

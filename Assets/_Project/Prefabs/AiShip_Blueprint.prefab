@@ -51,11 +51,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff8193028bcc304a8f4d2dd1fa4ab59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  teamId: 0
   shieldSystem: {fileID: 5372222103352171939}
   weaponSystem: {fileID: 4821609738594108281}
   movementSystem: {fileID: 6497208679207390501}
-  energySystem: {fileID: 5180205110409176960}
+  generatorsSystem: {fileID: 5180205110409176960}
   healthSystem: {fileID: 1232708035255701692}
+  shipConfiguration: {fileID: 11400000, guid: 60a9b0a7fdbd683498e93fbaca4d75df, type: 2}
 --- !u!114 &5372222103352171939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,8 +173,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 10
   moveSpeed: 5
-  topBoundaryOffset: 0
-  bottomBoundaryOffset: 0
-  leftBoundaryOffset: 0
-  rightBoundaryOffset: 0
   rb: {fileID: 1643003249635280597}

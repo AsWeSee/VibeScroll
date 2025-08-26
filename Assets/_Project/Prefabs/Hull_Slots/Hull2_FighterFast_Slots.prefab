@@ -1293,7 +1293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 876602739807752055}
   m_Layer: 0
-  m_Name: Hull2_FighterFast_Prefab
+  m_Name: Hull2_FighterFast_Slots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

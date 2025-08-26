@@ -104,7 +104,8 @@ public static class ShipBuilder
 
         // 3. Устанавливаем корпус 
         GameObject hullInstance;
-        var hullData = registry.GetHullData(shipConfiguration.ShipHullData.id);
+        // HullData hullData = registry.GetHullData(shipConfiguration.ShipHullData.id);
+        HullData hullData = shipConfiguration.ShipHullData;
         if (hullData != null)
         {
             // Используем правильный метод инстанцирования

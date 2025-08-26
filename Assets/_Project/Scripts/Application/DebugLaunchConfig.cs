@@ -16,5 +16,5 @@ public class DebugLaunchConfig : ScriptableObject
     public ShipConfiguration debugPlayerShipConfig; // Сразу дать игроку крутой корабль
 
     public LevelData levelData;
-    public int startingCurrency = 1000;
+    // public int startingCurrency = 1000;
 }
