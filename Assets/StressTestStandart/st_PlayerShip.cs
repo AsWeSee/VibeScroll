@@ -1,6 +1,8 @@
+using Client;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[SelectionBase]
 public class st_PlayerShip : MonoBehaviour
 {
     [Header("Bullet Settings")]
