@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewWeaponData", menuName = "Game Data/Weapon Data")]
 public class WeaponData : ScriptableObject
 {
-    public string id;
+    // public string id;
     [Header("Stats")]
     public float damage = 10f;
     public float energyCost = 10f;

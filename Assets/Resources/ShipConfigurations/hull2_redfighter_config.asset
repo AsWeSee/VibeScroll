@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: hull2_redfighter_config
   m_EditorClassIdentifier: 
   _configId: hull2_fighter
-  _shipHullData: {fileID: 11400000, guid: f9719b852f89abd4bb516e7537644685, type: 2}
+  _shipHullData: {fileID: 11400000, guid: cbc513a1046cb2140bcf98fb30e140dc, type: 2}
   _weapons:
   - {fileID: 11400000, guid: d927af6836401d544a245ebf8293c9a9, type: 2}
   - {fileID: 11400000, guid: 690c74184c2a09d4997c588018b4cb4c, type: 2}

@@ -19,7 +19,7 @@ public class EntityFactory : MonoBehaviour
 
 
     // public ShipController CreatePlayerShip(ShipConfiguration config)
-    // {
+    // {ssss
     //     ShipController playerShip = Instantiate(_playerPrefab);
     //     FillShip(playerShip, config);
     //     return playerShip;
@@ -109,9 +109,9 @@ public static class ShipBuilder
         if (hullData != null)
         {
             // Используем правильный метод инстанцирования
-            hullInstance = InstantiateModule(hullData.prefab, shipInstance.transform, isEditor);
+            hullInstance = InstantiateModule(hullData.slotsObject, shipInstance.transform, isEditor);
         } else {
-            Debug.LogError("hullData is null for " + shipConfiguration.ShipHullData.id);
+            Debug.LogError("hullData is null for " + shipConfiguration.ShipHullData.name);
             return;
         }
 
@@ -125,9 +125,10 @@ public static class ShipBuilder
         for (int i = 0; i < shipConfiguration.Weapons.Count; i++)
         {
             Debug.Log("Setting weapon: " + shipConfiguration.Weapons[i]);
-            var weaponData = registry.GetWeaponData(shipConfiguration.Weapons[i].id);
+            // var weaponData = registry.GetWeaponData(shipConfiguration.Weapons[i].id);
+            var weaponData = shipConfiguration.Weapons[i];
             // ...
-            var weaponInstance = InstantiateModule(weaponData.model, weaponMountPoints[i].transform, isEditor);
+            GameObject weaponInstance = InstantiateModule(weaponData.model, weaponMountPoints[i].transform, isEditor);
             WeaponController weaponController = weaponInstance.AddComponent<WeaponController>();
             weaponController.Initialize(weaponData);
             weaponSystem.AddModule(weaponController);
@@ -138,9 +139,10 @@ public static class ShipBuilder
         // 5. Устанавливаем щиты
         for (int i = 0; i < shipConfiguration.Shields.Count; i++)
         {
-            var shieldData = registry.GetShieldData(shipConfiguration.Shields[i].id);
+            // var shieldData = registry.GetShieldData(shipConfiguration.Shields[i].id);
+            ShieldData shieldData = shipConfiguration.Shields[i];
             // ...
-            var shieldInstance = InstantiateModule(shieldData.model, shieldMountPoints[i].transform, isEditor);
+            GameObject shieldInstance = InstantiateModule(shieldData.model, shieldMountPoints[i].transform, isEditor);
             ShieldController shieldController = shieldInstance.AddComponent<ShieldController>();
             shieldController.Initialize(shieldData);
             shieldSystem.AddModule(shieldController);
@@ -151,9 +153,10 @@ public static class ShipBuilder
         // 6. Устанавливаем генераторы
         for (int i = 0; i < shipConfiguration.Generators.Count; i++)
         {
-            var generatorData = registry.GetGeneratorData(shipConfiguration.Generators[i].id);
+            // var generatorData = registry.GetGeneratorData(shipConfiguration.Generators[i].id);
+            GeneratorData generatorData = shipConfiguration.Generators[i];
             // ...
-            var generatorInstance = InstantiateModule(generatorData.model, generatorMountPoints[i].transform, isEditor);
+            GameObject generatorInstance = InstantiateModule(generatorData.model, generatorMountPoints[i].transform, isEditor);
             GeneratorController generatorController = generatorInstance.AddComponent<GeneratorController>();
             generatorController.Initialize(generatorData);
             generatorsSystem.AddModule(generatorController);

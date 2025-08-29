@@ -36,35 +36,35 @@ public class ShipConfiguration : ScriptableObject
 }
 
 
-//Future version with string id
-// ShipConfiguration_v2.cs
-public class ShipConfiguration_v2 : ScriptableObject
-{
-    [SerializeField] private string _configId;
+// //Future version with string id
+// // ShipConfiguration_v2.cs
+// public class ShipConfiguration_v2 : ScriptableObject
+// {
+//     [SerializeField] private string _configId;
     
-    // Храним ID корпуса
-    [SerializeField] private string _shipHullId;
-    public string ShipHullId => _shipHullId;
+//     // Храним ID корпуса
+//     [SerializeField] private string _shipHullId;
+//     public string ShipHullId => _shipHullId;
 
-    // Храним списки ID модулей
-    [SerializeField] private List<string> _weaponIds;
-    public IReadOnlyList<string> WeaponIds => _weaponIds;
+//     // Храним списки ID модулей
+//     [SerializeField] private List<string> _weaponIds;
+//     public IReadOnlyList<string> WeaponIds => _weaponIds;
 
-    // ... и т.д. для других модулей
+//     // ... и т.д. для других модулей
 
-    [SerializeField, ReadOnly] private string _id; // ReadOnly - кастомный атрибут
+//     [SerializeField, ReadOnly] private string _id; // ReadOnly - кастомный атрибут
 
-    private void OnValidate()
-    {
-        if (string.IsNullOrEmpty(_id))
-            _id = System.Guid.NewGuid().ToString();
-    }
+//     private void OnValidate()
+//     {
+//         if (string.IsNullOrEmpty(_id))
+//             _id = System.Guid.NewGuid().ToString();
+//     }
 
-    // что осталось добавить
-    // Выпадающие списки вместо полей ввода: Вместо того чтобы дизайнер вбивал ID текстом, можно написать кастомный редактор, который будет сканировать все доступные ассеты и предлагать выбрать ID из выпадающего списка. Это полностью исключает опечатки.
-    // Валидация при сборке билда: Можно написать скрипт, который перед сборкой проекта проходит по всем конфигурациям и проверяет, что все используемые ID существуют в GameRegistry. Если он находит невалидный ID, сборка прерывается с ошибкой.
+//     // что осталось добавить
+//     // Выпадающие списки вместо полей ввода: Вместо того чтобы дизайнер вбивал ID текстом, можно написать кастомный редактор, который будет сканировать все доступные ассеты и предлагать выбрать ID из выпадающего списка. Это полностью исключает опечатки.
+//     // Валидация при сборке билда: Можно написать скрипт, который перед сборкой проекта проходит по всем конфигурациям и проверяет, что все используемые ID существуют в GameRegistry. Если он находит невалидный ID, сборка прерывается с ошибкой.
 
-}
+// }
 
 
 

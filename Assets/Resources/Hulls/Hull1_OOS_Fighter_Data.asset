@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7df880f126630cb4b931afb32eb38148, type: 3}
-  m_Name: Hull1_Fighter_Data
+  m_Name: Hull1_OOS_Fighter_Data
   m_EditorClassIdentifier: 
-  id: hull1
-  name: start hull
+  hullname: 
   description: desc hull
   icon: 
-  prefab: {fileID: 4208865875276306864, guid: 7996b2ed9f175944eaac5bb679cb6712, type: 3}
+  slotsObject: {fileID: 4208865875276306864, guid: 7996b2ed9f175944eaac5bb679cb6712, type: 3}
   weaponSlots: 2
   generatorSlots: 1
   shieldSlots: 1

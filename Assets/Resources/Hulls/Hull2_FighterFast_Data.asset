@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df880f126630cb4b931afb32eb38148, type: 3}
   m_Name: Hull2_FighterFast_Data
   m_EditorClassIdentifier: 
-  id: hull1
-  name: start hull
+  hullname: 
   description: desc hull
   icon: 
-  prefab: {fileID: 4208865875276306864, guid: f746351335e4c7b48ad6017a12340924, type: 3}
+  slotsObject: {fileID: 4208865875276306864, guid: f746351335e4c7b48ad6017a12340924, type: 3}
   weaponSlots: 2
   generatorSlots: 1
   shieldSlots: 1

@@ -41,31 +41,31 @@ public class GameRegistry : IService {
         _shieldData.Clear();
         _shipData.Clear();
 
-        var configs = Resources.LoadAll<ShipConfiguration>("ShipConfigurations");
-        foreach (var config in configs)
-        {
-            _shipConfigurations[config.ConfigId] = config;
-        }
+        // var configs = Resources.LoadAll<ShipConfiguration>("ShipConfigurations");
+        // foreach (var config in configs)
+        // {
+        //     _shipConfigurations[config.ConfigId] = config;
+        // }
 
-        var _weaponDb = Resources.LoadAll<WeaponData>("Weapons");
-        foreach(var weapon in _weaponDb){
-            _weaponData[weapon.id] = weapon;
-        }
+        // var _weaponDb = Resources.LoadAll<WeaponData>("Weapons");
+        // foreach(var weapon in _weaponDb){
+        //     _weaponData[weapon.id] = weapon;
+        // }
 
-        var _generatorDb = Resources.LoadAll<GeneratorData>("Generators");
-        foreach(var generator in _generatorDb){
-            _generatorData[generator.id] = generator;
-        }
+        // var _generatorDb = Resources.LoadAll<GeneratorData>("Generators");
+        // foreach(var generator in _generatorDb){
+        //     _generatorData[generator.id] = generator;
+        // }
 
-        var _shieldDb = Resources.LoadAll<ShieldData>("Shields");
-        foreach(var shield in _shieldDb){
-            _shieldData[shield.id] = shield;
-        }
+        // var _shieldDb = Resources.LoadAll<ShieldData>("Shields");
+        // foreach(var shield in _shieldDb){
+        //     _shieldData[shield.id] = shield;
+        // }
 
-        var _shipDb = Resources.LoadAll<HullData>("Hulls");
-        foreach(var ship in _shipDb){
-            _shipData[ship.id] = ship;
-        }
+        // var _shipDb = Resources.LoadAll<HullData>("Hulls");
+        // foreach(var ship in _shipDb){
+        //     _shipData[ship.id] = ship;
+        // }
     }
 
     public WeaponData GetWeaponData(string id)
